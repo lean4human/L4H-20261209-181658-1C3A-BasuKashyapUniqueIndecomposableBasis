@@ -1,0 +1,118 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every prime power $q$, every $n\\ge 0$, and every linear subspace code $(\\mathcal U,\\boxplus)$ in $\\mathbb P_q(n)$",
+      "id": "finite-field-and-ambient-domain",
+      "lean_fragment": "  ∀ (F : Type) (_ : Field F) (_ : Fintype F) (n : ℕ)\n    (U : Set (Submodule F (Fin n → F))) (botMem : (⊥ : Submodule F (Fin n → F)) ∈ U),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A linear subspace code consists of a subset $\\mathcal U$ containing the zero subspace and an abelian group law $\\boxplus$ on $\\mathcal U$ with zero subspace as identity and $X\\boxplus X=\\{0\\}$ for every $X\\in\\mathcal U$.",
+      "id": "chosen-code-law",
+      "lean_fragment": "    (U : Set (Submodule F (Fin n → F))) (botMem : (⊥ : Submodule F (Fin n → F)) ∈ U),\n    let zero : U := ⟨⊥, botMem⟩\n    ∀ (op : U → U → U)\n      (assoc : ∀ x y z, op (op x y) z = op x (op y z))\n      (comm : ∀ x y, op x y = op y x)\n      (_ : ∀ x, op zero x = x)\n      (_ : ∀ x, op x zero = x)\n      (_ : ∀ x, ∃ y, op x y = zero ∧ op y x = zero)\n      (_ : ∀ x, op x x = zero)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Every translation by $\\boxplus$ preserves the distance $d_S(X,Y)=\\dim X+\\dim Y-2\\dim(X\\cap Y)$.",
+      "id": "ambient-subspace-distance",
+      "lean_fragment": "noncomputable def BasuKashyapSubspaceCode.distance {F V : Type*}\n    [Field F] [AddCommGroup V] [Module F V] (X Y : Submodule F V) : ℤ :=\n  (finrank F X : ℤ) + finrank F Y - 2 * finrank F ↥(X ⊓ Y)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Thus $d_S(X\\boxplus Y,X\\boxplus Z)=d_S(Y,Z)$ for all $X,Y,Z\\in\\mathcal U$.",
+      "id": "translation-isometry",
+      "lean_fragment": "      (_ : ∀ x y z, BasuKashyapSubspaceCode.distance (op x y).val (op x z).val =\n        BasuKashyapSubspaceCode.distance y.val z.val),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A nonzero codeword $X$ is indecomposable if no $Y,Z\\in\\mathcal U$ satisfy $X=Y\\boxplus Z$, $\\dim Y<\\dim X$, and $\\dim Z<\\dim X$. Dimensions are taken over $\\mathbb F_q$.",
+      "id": "strict-indecomposability",
+      "lean_fragment": "def BasuKashyapSubspaceCode.Indecomposable {F V : Type*}\n    [Field F] [AddCommGroup V] [Module F V] {U : Set (Submodule F V)}\n    (op : U → U → U) (x : U) : Prop :=\n  x.val ≠ ⊥ ∧ ¬ ∃ y z : U,\n    x = op y z ∧ finrank F y.val < finrank F x.val ∧ finrank F z.val < finrank F x.val",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "An indecomposable basis is a finite set of indecomposable codewords such that every codeword is the $\\boxplus$-sum of a unique subset of that basis. The empty sum is the zero subspace. The basis is for the $\\mathbb F_2$-vector space determined by the code's group law.",
+      "id": "binary-subset-sum-basis",
+      "lean_fragment": "def BasuKashyapSubspaceCode.IsBasis {A : Type*}\n    (zero : A) (op : A → A → A)\n    (assoc : ∀ x y z, op (op x y) z = op x (op y z))\n    (comm : ∀ x y, op x y = op y x) (S : Finset A) : Prop :=\n  letI : Std.Associative op := ⟨assoc⟩\n  letI : Std.Commutative op := ⟨comm⟩\n  ∀ x : A, ∃! T : Finset A, T ⊆ S ∧ Finset.fold op zero id T = x",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Intersection closure means that $X\\cap Y\\in\\mathcal U$ for all $X,Y\\in\\mathcal U$.",
+      "id": "ambient-intersection-closure",
+      "lean_fragment": "      (∃! S : Finset U, BasuKashyapSubspaceCode.IsBasis zero op assoc comm S ∧\n        ∀ x ∈ S, BasuKashyapSubspaceCode.Indecomposable op x) ↔ InfClosed U",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "the code has a unique indecomposable basis if and only if it is closed under intersection.",
+      "id": "full-biconditional",
+      "lean_fragment": "      (∃! S : Finset U, BasuKashyapSubspaceCode.IsBasis zero op assoc comm S ∧\n        ∀ x ∈ S, BasuKashyapSubspaceCode.Indecomposable op x) ↔ InfClosed U",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-00dad190a88f316c00375e037965bde83264cce4",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target expresses the full universal biconditional through a chosen code law, finite subset sums, strict ambient dimension comparisons and ambient infimum closure.",
+      "credit": "Pranab Basu and Navin Kashyap posed Conjecture 6.1 in arXiv:1911.00721v1 (2019). Proposition 17 and Remark 5 establish the direction from intersection closure. The pinned TrureTuring declaration result refutes the converse and thereby the full conjecture.",
+      "motivation": "Does uniqueness of a basis of indecomposable codewords characterize closure under ambient subspace intersection for linear subspace codes?",
+      "statement": "For every prime power $q$, every $n\\ge 0$, and every linear subspace code $(\\mathcal U,\\boxplus)$ in $\\mathbb P_q(n)$, the code has a unique indecomposable basis if and only if it is closed under intersection. Intersection closure means that $X\\cap Y\\in\\mathcal U$ for all $X,Y\\in\\mathcal U$.",
+      "title": "Basu–Kashyap unique indecomposable basis conjecture for linear subspace codes"
+    },
+    "zh": {
+      "contribution": "Lean 目标以码运算、有限子集和、严格的环境子空间维数比较和环境交封闭来表达完整的全称双条件。",
+      "credit": "Pranab Basu 与 Navin Kashyap 在 2019 年预印本 arXiv:1911.00721v1 提出猜想 6.1，命题 17 与注 5 给出从交封闭出发的方向。固定版本的 TrureTuring 声明 result 以反例否定反向。",
+      "motivation": "猜想 6.1 询问不可分解码字所成的基的唯一性，是否恰好刻画线性子空间码对环境空间内子空间交的封闭性。",
+      "statement": "对任意素数幂 $q$、任意非负整数 $n$ 以及 $\\mathbb P_q(n)$ 中的任意线性子空间码 $(\\mathcal U,\\boxplus)$，该码具有唯一的不可分解基，当且仅当它对交封闭。对交封闭指对任意 $X,Y\\in\\mathcal U$，都有 $X\\cap Y\\in\\mathcal U$。",
+      "title": "Basu–Kashyap 线性子空间码的唯一不可分解基猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-181658-1C3A-BasuKashyapUniqueIndecomposableBasis",
+  "review_scope": {
+    "boundary_cases": "Dimension zero and singleton codes are included and admit the empty basis. The zero word is excluded from indecomposability and both candidate summands must be strictly smaller in ambient dimension.",
+    "correspondence": {
+      "conclusion": "There is exactly one finite set of indecomposable codewords giving each codeword exactly one binary subset-sum representation if and only if every ambient intersection of two codewords belongs to the code.",
+      "correspondence": "The coordinate module models the ambient vector space, the dependent subtype carries the chosen law, finrank and submodule infimum implement distance and decomposability, and Finset.fold implements binary subset sums. InfClosed expresses intersection closure.",
+      "definitions": "Section 1 defines the projective space and its distance. Definitions 1, 9 and 11 define the code law, intersection closure and indecomposability. Section 6 uses a basis of the binary vector space carried by the code.",
+      "hypotheses": "For every finite field and nonnegative ambient dimension, consider every subspace set with the zero word and a chosen abelian law with zero identity, self-inverse elements and isometric translations.",
+      "reviewer": "site-review-0nNpsJ2WruPHI1AdXlH-fvD9LmhjweG_YfbUnS54B10",
+      "scope": "The target keeps both directions over all admissible codes, including the implication already established by the authors. The separate Braun–Etzion–Vardy cardinality conjecture in §1 and §6 is outside this target.",
+      "source_statement": "Basu and Kashyap, The Lattice Structure of Linear Subspace Codes, arXiv:1911.00721v1, §6, p. 23, Conjecture 6.1 asserts that a linear subspace code has a unique indecomposable basis if and only if it is closed under intersection."
+    },
+    "dependencies": "The frozen Target imports Mathlib and defines its own distance, indecomposability and basis predicates. The source review relies on §1, Definitions 1, 9 and 11, §6, and the qualified Proposition 17 and Remark 5.",
+    "domains": "Finite fields range over all prime-power orders. Fin n → F models the coordinate space of dimension n over the given field, and the code consists of ambient subspaces.",
+    "nonvacuity": "The zero-only code with its trivial operation satisfies all axioms. The pinned upstream declaration also supplies a four-word code over the field of order two in ambient dimension five with a unique indecomposable basis and no intersection closure.",
+    "preparer": "site-publication-00dad190a88f316c00375e037965bde83264cce4",
+    "reviewer": "site-review-0nNpsJ2WruPHI1AdXlH-fvD9LmhjweG_YfbUnS54B10",
+    "source_sha256": "d5a8e4ad41bde417b2348b7c43e599a01b9cd74a59040b0b3d1b977ed3bd09d4",
+    "target_digest": "bbc2ff3a05c775cb1ffefd52f1f808ac75cd1423100667871db9c34dc2200efb"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Pranab Basu",
+      "Navin Kashyap"
+    ],
+    "locator": "§6, Conjecture 6.1, p. 23. See Definition 1 (pp. 4–5), Definition 9 (p. 15), and Definition 11 (p. 19).",
+    "path": "README.md",
+    "prior_credit": "Basu and Kashyap state the biconditional in Conjecture 6.1 and establish the intersection-closed implication via Proposition 17 and Remark 5. The cited TrureTuring formalization refutes the converse with a four-word linear subspace code in ambient dimension five over the two-element field.",
+    "revision": "00dad190a88f316c00375e037965bde83264cce4",
+    "sha256": "d5a8e4ad41bde417b2348b7c43e599a01b9cd74a59040b0b3d1b977ed3bd09d4"
+  },
+  "source_digest": "d5a8e4ad41bde417b2348b7c43e599a01b9cd74a59040b0b3d1b977ed3bd09d4",
+  "sources": {
+    "README.md": {
+      "sha256": "d5a8e4ad41bde417b2348b7c43e599a01b9cd74a59040b0b3d1b977ed3bd09d4"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Module\n\n/-- The subspace distance from Section 1 of Basu and Kashyap. -/\nnoncomputable def BasuKashyapSubspaceCode.distance {F V : Type*}\n    [Field F] [AddCommGroup V] [Module F V] (X Y : Submodule F V) : ℤ :=\n  (finrank F X : ℤ) + finrank F Y - 2 * finrank F ↥(X ⊓ Y)\n\n/-- Definition 11, using dimension in the ambient vector space. -/\ndef BasuKashyapSubspaceCode.Indecomposable {F V : Type*}\n    [Field F] [AddCommGroup V] [Module F V] {U : Set (Submodule F V)}\n    (op : U → U → U) (x : U) : Prop :=\n  x.val ≠ ⊥ ∧ ¬ ∃ y z : U,\n    x = op y z ∧ finrank F y.val < finrank F x.val ∧ finrank F z.val < finrank F x.val\n\n/-- A basis over the code's binary addition, presented as a set of codewords. -/\ndef BasuKashyapSubspaceCode.IsBasis {A : Type*}\n    (zero : A) (op : A → A → A)\n    (assoc : ∀ x y z, op (op x y) z = op x (op y z))\n    (comm : ∀ x y, op x y = op y x) (S : Finset A) : Prop :=\n  letI : Std.Associative op := ⟨assoc⟩\n  letI : Std.Commutative op := ⟨comm⟩\n  ∀ x : A, ∃! T : Finset A, T ⊆ S ∧ Finset.fold op zero id T = x\n\n/-- The full biconditional of Basu–Kashyap Conjecture 6.1. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (F : Type) (_ : Field F) (_ : Fintype F) (n : ℕ)\n    (U : Set (Submodule F (Fin n → F))) (botMem : (⊥ : Submodule F (Fin n → F)) ∈ U),\n    let zero : U := ⟨⊥, botMem⟩\n    ∀ (op : U → U → U)\n      (assoc : ∀ x y z, op (op x y) z = op x (op y z))\n      (comm : ∀ x y, op x y = op y x)\n      (_ : ∀ x, op zero x = x)\n      (_ : ∀ x, op x zero = x)\n      (_ : ∀ x, ∃ y, op x y = zero ∧ op y x = zero)\n      (_ : ∀ x, op x x = zero)\n      (_ : ∀ x y z, BasuKashyapSubspaceCode.distance (op x y).val (op x z).val =\n        BasuKashyapSubspaceCode.distance y.val z.val),\n      (∃! S : Finset U, BasuKashyapSubspaceCode.IsBasis zero op assoc comm S ∧\n        ∀ x ∈ S, BasuKashyapSubspaceCode.Indecomposable op x) ↔ InfClosed U\n",
+    "state": "preparing",
+    "target_digest": "bbc2ff3a05c775cb1ffefd52f1f808ac75cd1423100667871db9c34dc2200efb"
+  },
+  "target_id": "proposition"
+}

@@ -24,6 +24,30 @@
           "value": "这一猜想问的是，码由不可分解码字构成的基的唯一性，是否恰好刻画了码对环境空间中子空间交运算的封闭性。"
         }
       },
+      "review": {
+        "boundary_cases": "Dimension zero and singleton codes are included and admit the empty basis. The zero word is excluded from indecomposability and both candidate summands must be strictly smaller in ambient dimension.",
+        "correspondence": {
+          "conclusion": "There is exactly one finite set of indecomposable codewords giving each codeword exactly one binary subset-sum representation if and only if every ambient intersection of two codewords belongs to the code.",
+          "correspondence": "The coordinate module models the ambient vector space, the dependent subtype carries the chosen law, finrank and submodule infimum implement distance and decomposability, and Finset.fold implements binary subset sums. InfClosed expresses intersection closure.",
+          "definitions": "Section 1 defines the projective space and its distance. Definitions 1, 9 and 11 define the code law, intersection closure and indecomposability. Section 6 uses a basis of the binary vector space carried by the code.",
+          "hypotheses": "For every finite field and nonnegative ambient dimension, consider every subspace set with the zero word and a chosen abelian law with zero identity, self-inverse elements and isometric translations.",
+          "reviewer": "site-review-0nNpsJ2WruPHI1AdXlH-fvD9LmhjweG_YfbUnS54B10",
+          "scope": "The target keeps both directions over all admissible codes, including the implication already established by the authors. The separate Braun–Etzion–Vardy cardinality conjecture in §1 and §6 is outside this target.",
+          "source_statement": "Basu and Kashyap, The Lattice Structure of Linear Subspace Codes, arXiv:1911.00721v1, §6, p. 23, Conjecture 6.1 asserts that a linear subspace code has a unique indecomposable basis if and only if it is closed under intersection."
+        },
+        "dependencies": "The frozen Target imports Mathlib and defines its own distance, indecomposability and basis predicates. The source review relies on §1, Definitions 1, 9 and 11, §6, and the qualified Proposition 17 and Remark 5.",
+        "domains": "Finite fields range over all prime-power orders. Fin n → F models the coordinate space of dimension n over the given field, and the code consists of ambient subspaces.",
+        "evidence": {
+          "audit_sha256": "ca4348d9ffa72a96c1fab28cfb820b5bc5ce91b4b42bc600675aaebaaf15e8cf",
+          "owner_pull_request": 1,
+          "proposal_sha256": "c527c9dbe1e1ea75b7d5300c9d505788d3aff17f4e925cd385745d756b8be6e2"
+        },
+        "nonvacuity": "The zero-only code with its trivial operation satisfies all axioms. The pinned upstream declaration also supplies a four-word code over the field of order two in ambient dimension five with a unique indecomposable basis and no intersection closure.",
+        "preparer": "site-publication-00dad190a88f316c00375e037965bde83264cce4",
+        "reviewer": "site-review-0nNpsJ2WruPHI1AdXlH-fvD9LmhjweG_YfbUnS54B10",
+        "source_sha256": "d5a8e4ad41bde417b2348b7c43e599a01b9cd74a59040b0b3d1b977ed3bd09d4",
+        "target_digest": "bbc2ff3a05c775cb1ffefd52f1f808ac75cd1423100667871db9c34dc2200efb"
+      },
       "source": {
         "authors": [
           "Pranab Basu",
@@ -35,7 +59,7 @@
         "revision": "00dad190a88f316c00375e037965bde83264cce4",
         "sha256": "d5a8e4ad41bde417b2348b7c43e599a01b9cd74a59040b0b3d1b977ed3bd09d4"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "bbc2ff3a05c775cb1ffefd52f1f808ac75cd1423100667871db9c34dc2200efb"
     }
   }
