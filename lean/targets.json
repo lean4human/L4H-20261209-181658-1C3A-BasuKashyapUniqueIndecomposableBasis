@@ -9,5 +9,34 @@
   "harness_revision": "7c4d354f939d2feac97eac7fb0ee0a1ef09fe091",
   "repository": "lean4human/L4H-20261209-181658-1C3A-BasuKashyapUniqueIndecomposableBasis",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every prime power $q$, every $n\\ge 0$, and every linear subspace code $(\\mathcal U,\\boxplus)$ in $\\mathbb P_q(n)$, the code has a unique indecomposable basis if and only if it is closed under intersection. Intersection closure means that $X\\cap Y\\in\\mathcal U$ for all $X,Y\\in\\mathcal U$.",
+          "title": "Basu–Kashyap unique indecomposable basis conjecture for linear subspace codes",
+          "value": "The conjecture asks whether uniqueness of a basis made of indecomposable codewords characterizes closure under the ambient subspace intersection."
+        },
+        "zh": {
+          "statement": "对任意素数幂 $q$、任意非负整数 $n$ 以及 $\\mathbb P_q(n)$ 中的任意线性子空间码 $(\\mathcal U,\\boxplus)$，该码具有唯一的不可分解基，当且仅当它对交封闭。对交封闭指对任意 $X,Y\\in\\mathcal U$，都有 $X\\cap Y\\in\\mathcal U$。",
+          "title": "Basu–Kashyap 线性子空间码的唯一不可分解基猜想",
+          "value": "这一猜想问的是，码由不可分解码字构成的基的唯一性，是否恰好刻画了码对环境空间中子空间交运算的封闭性。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Pranab Basu",
+          "Navin Kashyap"
+        ],
+        "locator": "§6, Conjecture 6.1, p. 23. See Definition 1 (pp. 4–5), Definition 9 (p. 15), and Definition 11 (p. 19).",
+        "path": "README.md",
+        "prior_credit": "Basu and Kashyap state the biconditional in Conjecture 6.1 and establish the intersection-closed implication via Proposition 17 and Remark 5. The cited TrureTuring formalization refutes the converse with a four-word linear subspace code in ambient dimension five over the two-element field.",
+        "revision": "00dad190a88f316c00375e037965bde83264cce4",
+        "sha256": "d5a8e4ad41bde417b2348b7c43e599a01b9cd74a59040b0b3d1b977ed3bd09d4"
+      },
+      "state": "preparing",
+      "target_digest": "bbc2ff3a05c775cb1ffefd52f1f808ac75cd1423100667871db9c34dc2200efb"
+    }
+  }
 }
