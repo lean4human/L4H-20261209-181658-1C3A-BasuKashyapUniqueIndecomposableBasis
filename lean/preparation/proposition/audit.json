@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The dimension is a natural number and includes zero. Finite fields here necessarily have at least two elements.",
+      "clause": "finite-field-and-ambient-domain",
+      "conclusion": "The implication pair is asserted uniformly throughout the stated field and dimension domain.",
+      "definitions": "The paper defines the projective space as all subspaces of the n-dimensional vector space over the field with q elements.",
+      "dependencies": "Mathlib supplies the field and finite type classes, the coordinate module and the ambient submodule type.",
+      "hypotheses": "Field and Fintype specify a finite field. Each finite field has prime-power order and each prime-power order has a finite field.",
+      "nonvacuity": "The zero-only subspace code over the two-element field is available in every natural dimension.",
+      "quantifiers": "The universal binders range over finite fields, natural dimensions and every set of subspaces of the resulting coordinate space.",
+      "scope_and_credit": "The domain comes from §1, pp. 1–2, and Conjecture 6.1, p. 23. No particular field order or dimension is fixed.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The singleton code is allowed. Self-addition to zero holds also for the identity element and permits the trivial group.",
+      "clause": "chosen-code-law",
+      "conclusion": "The same chosen law determines the binary vector-space addition for both the basis and indecomposability predicates.",
+      "definitions": "The law is closed by its type U → U → U. The bottom submodule is the identity, and the law is abelian.",
+      "dependencies": "The identity codeword is obtained from botMem. The separately anchored isometry condition completes Definition 1(iv).",
+      "hypotheses": "Associativity, commutativity, left and right identity, inverses and self-addition encode the group axioms and Definition 1(i)–(iii).",
+      "nonvacuity": "On the zero-only code the sole input pair yields zero and satisfies every group-law condition.",
+      "quantifiers": "Each admissible law is taken on the codeword subtype, and its axioms quantify over members of that subtype.",
+      "scope_and_credit": "Definition 1, pp. 4–5, reproduces the code notion that the paper credits to Braun, Etzion and Vardy [7].",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equal arguments give distance zero. If one argument is zero, the distance equals the dimension of the other argument.",
+      "clause": "ambient-subspace-distance",
+      "conclusion": "The displayed dimension expression equals the paper’s subspace distance by the dimension formula for a sum of subspaces.",
+      "definitions": "The sum of the two dimensions minus twice the ambient intersection dimension is expressed over the integers.",
+      "dependencies": "Mathlib finrank gives the dimensions and the submodule infimum gives the ambient intersection.",
+      "hypotheses": "The target applies the definition in its finite-dimensional coordinate module, where the relevant finrank values are ordinary dimensions.",
+      "nonvacuity": "The distance applies to all pairs of ambient subspaces, including the pair of zero subspaces in the singleton code.",
+      "quantifiers": "The distance takes any two submodules of the same ambient module and is applied to codewords by the isometry condition.",
+      "scope_and_credit": "This is the second dimension expression for the subspace distance in §1, p. 2, of the preprint.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The equality includes translation by zero, equal translated inputs, and inputs that are themselves zero.",
+      "clause": "translation-isometry",
+      "conclusion": "Both arguments are translated by x, and the distance is asserted to equal the untranslated pair distance.",
+      "definitions": "The map sends y to op x y on the subtype. The .val projection supplies its ambient argument for the subspace distance.",
+      "dependencies": "The clause uses the distance definition and the closed law on the same subtype of the ambient submodule type.",
+      "hypotheses": "The isometry is an additional hypothesis beyond the group conditions and uses the same operation.",
+      "nonvacuity": "The single translation in the singleton code preserves its sole distance, so this condition admits examples.",
+      "quantifiers": "The equality quantifies independently over the translating codeword and both translated codewords.",
+      "scope_and_credit": "This matches Definition 1(iv), p. 5, up to the renaming of the translated arguments from Y1 and Y2 to Y and Z.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero is explicitly excluded. Equality of dimensions of x and a candidate summand fails the strict comparison.",
+      "clause": "strict-indecomposability",
+      "conclusion": "A nonzero codeword is indecomposable exactly when it admits no decomposition into two such smaller words.",
+      "definitions": "The first conjunct requires a nonzero ambient subspace. The other conjunct uses the chosen code law and ambient dimensions over F.",
+      "dependencies": "Mathlib finrank gives the dimensions, and the chosen law is the same one used in the basis definition.",
+      "hypotheses": "Both candidate summands must have dimensions strictly smaller than x, with .val giving the underlying subspaces.",
+      "nonvacuity": "In the two-word code generated by a one-dimensional subspace, the generator is indecomposable since zero is the only smaller word.",
+      "quantifiers": "For a codeword x the predicate forbids the existence of a pair of codewords y and z with the specified sum and both strict inequalities.",
+      "scope_and_credit": "Definition 11 and Remark 3, p. 19, specify the nonzero clause and the strict ambient dimension test.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty subset sums to zero. In the singleton code the empty set is the unique basis and yields the sole representation.",
+      "clause": "binary-subset-sum-basis",
+      "conclusion": "Unique binary subset sums encode both spanning and linear independence in the binary vector space carried by the code.",
+      "definitions": "Finset supplies an unordered set of distinct elements. Folding the code operation from zero represents sums with coefficients in the field of order two.",
+      "dependencies": "Definition 1 gives the binary vector-space structure, and the finset fold uses that same code operation and identity.",
+      "hypotheses": "Associativity and commutativity make the fold order-independent, and the code zero is the additive identity. The target separately tests every member of S for indecomposability.",
+      "nonvacuity": "A two-word code has a basis consisting of its sole nonzero word, with the empty subset representing zero.",
+      "quantifiers": "For a fixed candidate S every codeword has exactly one representing subset T, separate from uniqueness of the candidate S itself.",
+      "scope_and_credit": "Section 6, pp. 22–23, names the binary basis. Proposition 17 and Remark 5 relate it to subset sums and independence for intersection-closed codes.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A codeword intersects itself in that codeword and intersects zero in zero, which is already a codeword by botMem.",
+      "clause": "ambient-intersection-closure",
+      "conclusion": "This is the right-hand property of the biconditional, covering all binary ambient intersections of codewords.",
+      "definitions": "The ambient submodule infimum is intersection, and membership in U means that the resulting subspace is again a codeword.",
+      "dependencies": "The InfClosed predicate is applied to the set of ambient submodule values, whose infimum interprets the source intersection.",
+      "hypotheses": "The closure test assumes membership of the two inputs and requires membership of their ambient intersection.",
+      "nonvacuity": "The singleton code satisfies closure, while the pinned four-word example exhibits its failure for an admissible code.",
+      "quantifiers": "InfClosed quantifies over each pair of ambient submodule values and their membership in the given code set.",
+      "scope_and_credit": "Definition 9, p. 15, supplies precisely the right-hand property of Basu and Kashyap’s Conjecture 6.1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Dimension zero satisfies both sides via the zero-only code and its empty basis. Codes where intersection closure fails also remain in scope.",
+      "clause": "full-biconditional",
+      "conclusion": "The equivalence includes both closure implying uniqueness and uniqueness implying closure for the same code set and operation.",
+      "definitions": "IsBasis means unique finite subset sums. The memberwise predicate requires indecomposability and InfClosed expresses ambient intersection closure.",
+      "dependencies": "The result combines the Definition 1 axioms, Definition 9, Definition 11 and the basis for the binary space described in §6.",
+      "hypotheses": "All linear-code axioms precede the equivalence. Closure is a side of the equivalence and remains a condition to be tested.",
+      "nonvacuity": "The pinned counterexample has exactly one indecomposable basis and fails closure, and its code satisfies every antecedent hypothesis.",
+      "quantifiers": "The outer universal quantifiers apply to all admissible codes. Precisely one finite set S must be a basis consisting of indecomposable codewords on the left.",
+      "scope_and_credit": "Basu and Kashyap pose the full Conjecture 6.1. Proposition 17 and Remark 5 give closure implying uniqueness. The fixed TrureTuring result refutes the converse.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "c527c9dbe1e1ea75b7d5300c9d505788d3aff17f4e925cd385745d756b8be6e2",
+  "repository": "lean4human/L4H-20261209-181658-1C3A-BasuKashyapUniqueIndecomposableBasis",
+  "reviewer_operation": "site-review-0nNpsJ2WruPHI1AdXlH-fvD9LmhjweG_YfbUnS54B10",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The eight anchored clauses cover the universal field, ambient dimension and code domain, the chosen binary group law, the distance and translation isometry, strict indecomposability, the binary basis, ambient intersection closure and the full biconditional. The manuscript and Lean snippets were independently compared with §1, Definitions 1, 9 and 11, and §6 of arXiv:1911.00721v1. Proposition 17 and Remark 5 establish the closure-to-uniqueness direction. The separate maximum-size conjecture has its own source coordinates.",
+  "source_digest": "d5a8e4ad41bde417b2348b7c43e599a01b9cd74a59040b0b3d1b977ed3bd09d4",
+  "target_id": "proposition"
+}
